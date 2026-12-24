@@ -1,0 +1,6 @@
+{
+  "name": "Ahmed ABO IBRAHIM – Official Social Links",
+  "description": "Official social links hub for Ahmed ABO IBRAHIM. Connect on Facebook, Instagram, YouTube, WhatsApp, Telegram, and X.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
