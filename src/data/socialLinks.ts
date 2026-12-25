@@ -93,7 +93,7 @@ export const profileConfig: ProfileConfig = {
     'Welcome to my official space. Connect with me directly across my verified social channels below, share this page, or scan the QR code to save it.',
   bioAr:
     'أهلاً بك في صفحتي الرسمية. تواصل معي مباشرة عبر حساباتي الموثّقة بالأسفل، أو شارك الرابط، أو امسح رمز الاستجابة السريعة لحفظ الصفحة.',
-  avatarUrl: '',
+  avatarUrl: './assets/aistudio/ahmed-profile.jpg_350f4d43.jpeg',
   initials: 'AA',
   defaultLanguage: 'en',
   canonicalUrlOverride: '',

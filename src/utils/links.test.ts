@@ -135,3 +135,34 @@ test('buildSharePayload uses localized title and preserves copyright metadata', 
   assert.equal(profileConfig.copyrightYear, 2026);
   assert.equal(profileConfig.copyrightOwner, 'Ahmed ABO IBRAHIM');
 });
+
+test('sprite sheet coordinates map hero background and all 6 active platforms to unique 4x2 cells', async () => {
+  const {
+    HERO_BACKGROUND_CELL,
+    PLATFORM_3D_THEME,
+    SPRITE_BACKGROUND_SIZE,
+    SPRITE_GRID,
+    SPRITE_SHEET_URL,
+    getSpritePosition,
+  } = await import('../data/spriteTheme');
+
+  assert.equal(SPRITE_GRID.cols, 4);
+  assert.equal(SPRITE_GRID.rows, 2);
+  assert.equal(SPRITE_BACKGROUND_SIZE, '400% 200%');
+  assert.equal(SPRITE_SHEET_URL, './images/theme-3d-sprite.jpg');
+  assert.equal(getSpritePosition(0, 0), '0% 0%');
+  assert.equal(getSpritePosition(1, 0), '33.3333% 0%');
+  assert.equal(getSpritePosition(2, 0), '66.6667% 0%');
+  assert.equal(getSpritePosition(3, 0), '100% 0%');
+  assert.equal(getSpritePosition(0, 1), '0% 100%');
+  assert.equal(getSpritePosition(3, 1), '100% 100%');
+
+  const used = new Set<string>([getSpritePosition(HERO_BACKGROUND_CELL.col, HERO_BACKGROUND_CELL.row)]);
+  for (const item of getEnabledLinks(socialLinks)) {
+    const theme = PLATFORM_3D_THEME[item.id];
+    const pos = getSpritePosition(theme.col, theme.row);
+    assert.equal(used.has(pos), false, `Duplicate sprite cell ${pos} used by ${item.id}`);
+    used.add(pos);
+  }
+  assert.equal(used.size, 7);
+});

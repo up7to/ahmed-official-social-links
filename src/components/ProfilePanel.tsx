@@ -40,7 +40,7 @@ export function ProfilePanel({
     >
       <div className="flex flex-col items-start gap-5">
         <div className="flex flex-col items-start gap-2">
-          <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-blue-300/25 bg-[#060d1f] shadow-lg">
+          <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-blue-300/30 bg-[#040916] shadow-lg sm:h-32 sm:w-32">
             {!imageFailed ? (
               <img
                 src={resolvedAvatar}
@@ -51,7 +51,7 @@ export function ProfilePanel({
                 }
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
             ) : (
               <div

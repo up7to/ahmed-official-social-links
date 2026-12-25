@@ -7,7 +7,7 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 
-  --color-obsidian: #03060e;
+  --color-obsidian: #02050d;
   --color-navy-deep: #060d1f;
   --color-navy-surface: #0b142a;
   --color-accent-blue: #3b82f6;
@@ -16,7 +16,7 @@
 
 @layer base {
   html {
-    background-color: #03060e;
+    background-color: #02050d;
     color: #f1f5f9;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -62,38 +62,248 @@
 .glass-panel {
   background: linear-gradient(
     160deg,
-    rgba(13, 24, 48, 0.72) 0%,
-    rgba(6, 12, 26, 0.78) 100%
+    rgba(11, 22, 46, 0.72) 0%,
+    rgba(4, 10, 22, 0.82) 100%
   );
-  border: 1px solid rgba(148, 179, 255, 0.14);
+  border: 1px solid rgba(148, 179, 255, 0.18);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(191, 219, 254, 0.12);
 }
 
-.glass-card {
-  background: linear-gradient(
-    155deg,
-    rgba(14, 26, 52, 0.62) 0%,
-    rgba(7, 13, 28, 0.68) 100%
-  );
-  border: 1px solid rgba(148, 179, 255, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+/* 3D Sprite-backed Social Button Cards */
+.social-3d-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 179, 255, 0.22);
+  background-color: #050b18;
+  box-shadow:
+    0 14px 32px -18px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transform: perspective(900px) translateZ(0) rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(96, 165, 250, 0.42);
+.social-3d-card:hover {
+  transform: perspective(900px) translateY(-3px) rotateX(3deg) rotateY(-1.5deg);
+  border-color: var(--card-border-hover, rgba(96, 165, 250, 0.65));
+  box-shadow:
+    0 20px 38px -16px rgba(0, 0, 0, 0.92),
+    0 0 26px -8px var(--card-glow-hover, rgba(59, 130, 246, 0.35)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.social-3d-card:active {
+  transform: perspective(900px) translateY(0px) scale(0.985) rotateX(1deg);
+  transition-duration: 100ms;
+}
+
+.social-3d-bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  opacity: 0.92;
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-3d-card:hover .social-3d-bg {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.social-3d-scrim {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    155deg,
-    rgba(20, 36, 70, 0.74) 0%,
-    rgba(9, 17, 36, 0.78) 100%
+    135deg,
+    rgba(3, 8, 20, 0.74) 0%,
+    rgba(4, 9, 22, 0.56) 52%,
+    rgba(3, 7, 18, 0.76) 100%
   );
+  pointer-events: none;
+}
+
+.social-3d-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.social-3d-card:hover .social-3d-sheen {
+  transform: translateX(110%);
+}
+
+/* 3D Background Stage & Compositor-Only Animations */
+.scene-stage {
+  perspective: 1100px;
+}
+
+.scene-drift {
+  animation: sceneDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.scene-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.scene-ring-primary {
+  width: min(92vw, 980px);
+  height: min(92vw, 980px);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  box-shadow:
+    0 0 42px -6px rgba(37, 99, 235, 0.35),
+    inset 0 0 36px -10px rgba(96, 165, 250, 0.28);
+  transform: rotateX(70deg) rotateZ(-14deg);
+  animation: ringOrbitPrimary 46s linear infinite;
+}
+
+.scene-ring-secondary {
+  width: min(115vw, 1240px);
+  height: min(115vw, 1240px);
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  box-shadow: 0 0 30px -10px rgba(59, 130, 246, 0.2);
+  transform: rotateX(74deg) rotateZ(12deg);
+  animation: ringOrbitSecondary 68s linear infinite reverse;
+}
+
+.scene-prism {
+  position: absolute;
+  background: linear-gradient(
+    140deg,
+    rgba(96, 165, 250, 0.24) 0%,
+    rgba(15, 29, 58, 0.55) 48%,
+    rgba(2, 6, 18, 0.85) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  box-shadow: 0 0 24px -8px rgba(59, 130, 246, 0.38);
+  opacity: 0.45;
+}
+
+.scene-prism-a {
+  left: 6%;
+  top: 20%;
+  width: 44px;
+  height: 44px;
+  animation: prismFloatA 12s ease-in-out infinite;
+}
+
+.scene-prism-b {
+  right: 7%;
+  top: 28%;
+  width: 34px;
+  height: 34px;
+  animation: prismFloatB 15s ease-in-out infinite;
+}
+
+.scene-prism-c {
+  right: 16%;
+  bottom: 16%;
+  width: 28px;
+  height: 28px;
+  animation: prismFloatA 18s ease-in-out infinite reverse;
+}
+
+.scene-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #93c5fd;
+  box-shadow: 0 0 12px 2px rgba(59, 130, 246, 0.65);
+  opacity: 0.45;
+  animation: particlePulse 7s ease-in-out infinite;
+}
+
+.scene-particle-delay-1 {
+  animation-delay: 1.8s;
+}
+
+.scene-particle-delay-2 {
+  animation-delay: 3.4s;
+}
+
+.scene-particle-delay-3 {
+  animation-delay: 5.1s;
+}
+
+@keyframes sceneDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes ringOrbitPrimary {
+  0% {
+    transform: rotateX(70deg) rotateZ(-14deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(346deg);
+  }
+}
+
+@keyframes ringOrbitSecondary {
+  0% {
+    transform: rotateX(74deg) rotateZ(12deg);
+  }
+  100% {
+    transform: rotateX(74deg) rotateZ(372deg);
+  }
+}
+
+@keyframes prismFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(12deg);
+  }
+}
+
+@keyframes prismFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-14deg);
+  }
+}
+
+@keyframes particlePulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(0, -8px, 0) scale(1.25);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,8 +311,23 @@
     scroll-behavior: auto;
   }
 
-  .glass-card,
-  .glass-card:hover {
+  .scene-drift,
+  .scene-ring-primary,
+  .scene-ring-secondary,
+  .scene-prism-a,
+  .scene-prism-b,
+  .scene-prism-c,
+  .scene-particle {
+    animation: none;
+  }
+
+  .social-3d-card,
+  .social-3d-card:hover,
+  .social-3d-card:active,
+  .social-3d-bg,
+  .social-3d-card:hover .social-3d-bg,
+  .social-3d-sheen,
+  .social-3d-card:hover .social-3d-sheen {
     transition: none;
     transform: none;
   }

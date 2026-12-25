@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Info } from 'lucide-react';
-import heroBackdrop from './assets/images/hero_backdrop_1798146969307.jpg';
 import { profileConfig, socialLinks, type Language } from './data/socialLinks';
 import { uiCopy } from './data/i18n';
 import {
@@ -15,6 +14,7 @@ import { Header } from './components/Header';
 import { ProfilePanel } from './components/ProfilePanel';
 import { SocialLinkCard } from './components/SocialLinkCard';
 import { QrCodeModal } from './components/QrCodeModal';
+import { SceneBackdrop } from './components/SceneBackdrop';
 
 const STORAGE_LANG_KEY = 'aai_social_language';
 
@@ -167,17 +167,7 @@ export default function App() {
         {copy.skipToLinks}
       </a>
 
-      {/* Subtle architectural dark navy backdrop with contrast scrim */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <img
-          src={heroBackdrop}
-          alt=""
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040916]/65 via-[#030711]/82 to-[#02050c]" />
-        <div className="absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.16),transparent_65%)]" />
-      </div>
+      <SceneBackdrop />
 
       <Header
         brandName={displayName}
